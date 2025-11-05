@@ -1,0 +1,691 @@
+/* ===== Estilo Base ===== */
+.logo-btn img {
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.hero {
+  position: relative;
+  height: 450px; /* altura padrão (desktop) */
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 250px; /* altura reduzida no celular */
+  }
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.65);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.hero-overlay h1,
+.hero-overlay p {
+  color: #fff;
+}
+
+.hero-overlay .btn {
+  background-color: #0d6efd;
+  border: none;
+}
+
+.site-header .navbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Footer ===== */
+#site-footer {
+  background: #0b4f7a;
+  color: #fff;
+}
+
+#site-footer img {
+  height: 100px;
+}
+
+@media (max-width: 768px) {
+  #site-footer .row {
+    text-align: center;
+  }
+
+  #site-footer img {
+    margin-bottom: 10px;
+  }
+}
+/* ===== FIXAR FOOTER NA PARTE INFERIOR ===== */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#site-footer {
+  margin-top: auto;
+}
+
+
+/* ===== Carrossel dentro do Hero ===== */
+.carousel,
+.carousel-inner,
+.carousel-item {
+  height: 100%;
+  width: 100%;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: rgba(16, 132, 255, 0.944);
+  border-radius: 20%;
+}
+
+.carousel-item img.hero-img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Ajusta o texto do hero para não encostar nas setas */
+.hero-overlay .container {
+  margin-left: 150px;
+  margin-right: 150px;
+}
+
+@media (max-width: 800px) {
+  .hero-overlay .container {
+    margin-left: 60px;
+    margin-right: 60px;
+  }
+}
+
+/* ===== Cards de Notícias ===== */
+.noticia-card {
+  display: flex;
+}
+
+.noticia-card .card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.noticia-card .card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.noticia-card .card-body {
+  padding-bottom: 0.75rem;
+}
+
+.noticia-card .card-footer {
+  background: transparent;
+  border-top: none;
+  padding-top: 0.5rem;
+}
+
+@media (max-width: 575px) {
+  .noticia-card .card-img-top {
+    height: 160px;
+  }
+}
+
+/* ===== Timeline ===== */
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background-color: #0d6efd;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 20px 40px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.timeline-item.left {
+  left: 0;
+}
+
+.timeline-item.right {
+  left: 50%;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 20px;
+  right: -10px;
+  background-color: #0d6efd;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.timeline-item.right::before {
+  left: -10px;
+  right: auto;
+}
+
+.timeline-item .content {
+  background-color: #fff;
+  padding: 20px 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.timeline-item .content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Caixa escondida */
+.extra-info {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.content:hover .extra-info {
+  max-height: 300px;
+  opacity: 1;
+  margin-top: 10px;
+}
+
+.extra-info img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Responsivo Timeline */
+@media (max-width: 768px) {
+  .timeline::after {
+    left: 8px;
+  }
+
+  .timeline-item {
+    width: 100%;
+    padding-left: 40px;
+    padding-right: 20px;
+  }
+
+  .timeline-item.right {
+    left: 0;
+  }
+
+  .timeline-item::before {
+    left: 0;
+  }
+}
+
+/* ===== Mensagem de Sucesso ===== */
+#msgSucesso {
+  text-align: center;
+  background-color: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #badbcc;
+  border-radius: 8px;
+  padding: 15px;
+  font-weight: 500;
+  margin-top: 20px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Banner de Cookies ===== */
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 20px;
+  display: none;
+  z-index: 10000;
+}
+
+.cookie-banner.show {
+  display: block;
+}
+
+.cookie-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ===== Fonte ===== */
+@import url("https://fonts.googleapis.com/css2?family=Quando&display=swap");
+
+/* ===== Seção de Serviços ===== */
+.servicos h3 {
+  color: #0d6efd;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.servico-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+
+.servico-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.servico-card i {
+  margin-bottom: 15px;
+}
+
+.servico-card h5 {
+  font-weight: 600;
+  margin-top: 10px;
+  color: #0b4f7a;
+}
+
+.servico-card p {
+  color: #333;
+}
+
+/* ===== Extra-info escondida até hover ===== */
+.extra-info {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.servico-card:hover .extra-info {
+  max-height: 400px;
+  opacity: 1;
+  margin-top: 10px;
+}
+
+.extra-info img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* ===== Seção do Projeto de Lei ===== */
+.projeto-lei-section {
+  background: linear-gradient(to bottom, #f8f9fa, #eaf4ff);
+  position: relative;
+}
+
+.projeto-lei-section h3 {
+  color: #0b4f7a;
+  font-weight: 700;
+}
+
+.mascote-area {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Mascote */
+.mascote img {
+  width: 280px;
+  max-width: 100%;
+  transition: transform 0.4s ease;
+}
+
+.mascote img:hover {
+  transform: translateY(-5px);
+}
+
+/* Celular com o banner */
+.celular {
+  position: relative;
+  width: 220px;
+  height: 420px;
+  border: 12px solid #222;
+  border-radius: 30px;
+  overflow: hidden;
+  background-color: #000;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.3s ease;
+}
+
+.celular:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.celular .tela {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Responsivo Mascote */
+@media (max-width: 768px) {
+  .mascote-area {
+    flex-direction: column;
+  }
+
+  .celular {
+    width: 180px;
+    height: 340px;
+  }
+}
+
+.mascote-area {
+  position: relative;
+  display: flex;
+  justify-content: flex-start; /* deixa o mascote no lado esquerdo */
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-left: 40px; /* opcional: afasta um pouco da borda */
+}
+.mascote img {
+  width: 400px; /* antes era 280px */
+  max-width: 100%;
+  transition: transform 0.4s ease;
+}
+.texto-mascote {
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+  text-align: left;
+  padding: 20px;
+  position: relative;
+}
+
+.texto-mascote h3 {
+  color: #0b4f7a;
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.texto-mascote p {
+  color: #333;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+.mascote-area img {
+  width: 420px;
+  transition: transform 0.4s ease;
+}
+
+.mascote-area img:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== Seta ===== */
+.saiba-mais {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: #0b4f7a;
+  font-size: 1.4rem;
+  margin-top: 15px;
+  padding-left: 20px; /* espaço para a seta aparecer sem cortar */
+}
+
+/* Seta posicionada à ESQUERDA da palavra "Saiba mais" */
+.saiba-mais .seta-svg {
+  position: absolute;
+  top: -100px;        /* sobe um pouco para a curva ficar acima do texto */
+  right: 80%;       /* empurra a SVG para a esquerda do texto */
+  width: 290px;      /* comprimento da curva — ajuste se precisar */
+  height: 100px;
+  pointer-events: none; /* evita que a seta interfira em cliques */
+  transform: translateX(-20px); /* pequena correção para aproximar a ponta do mascote */
+}
+
+/* Faz a ponta da seta aparecer mais acentuada se quiser */
+.saiba-mais .seta-svg path {
+  stroke-linejoin: round;
+}
+
+/* RESPONSIVO: esconde a seta no celular para não atrapalhar layout */
+@media (max-width: 768px) {
+  .saiba-mais .seta-svg {
+    display: none;
+  }
+}
+/* ===== PÁGINA DE CONTATO ===== */
+.contato-section {
+  background: linear-gradient(to bottom, #f8f9fa, #eaf4ff);
+}
+
+.contato-section h2 {
+  color: #0b4f7a;
+  font-weight: 700;
+}
+
+.contato-section p {
+  font-size: 1.1rem;
+}
+
+.contato-cards {
+  gap: 30px;
+}
+
+.contato-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 30px 25px;
+  width: 280px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contato-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.contato-card h5 {
+  color: #0b4f7a;
+  font-weight: 600;
+}
+
+.contato-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+@media (max-width: 768px) {
+  .contato-card {
+    width: 90%;
+  }
+}
+.contato-section {
+  background: linear-gradient(to bottom, #f8f9fa, #cfe3ff);
+  margin-bottom: 0;
+}
+/* ===== FIXAR FOOTER E REMOVER LINHA BRANCA ===== */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #eaf4ff; /* mantém o tom de fundo igual à seção */
+}
+
+.contato-section {
+  flex: 1; /* ocupa todo o espaço disponível */
+  background: linear-gradient(to bottom, #f8f9fa, #e0f0ff); /* tom combina com o footer */
+  padding-bottom: 0; /* remove o espaço embaixo */
+  margin-bottom: 0; /* garante que encoste no footer */
+}
+
+#site-footer {
+  margin-top: 0; /* encosta no conteúdo */
+  background-color: #0b4f7a; /* mantém azul forte */
+  color: #fff;
+}
+
+.hero {
+    position: relative;
+    height: 480px; /* Mantido para ter uma altura definida */
+  /* ===== HERO CARROSSEL ===== */
+.hero {
+    position: relative;
+    height: 480px; /* Mantido para ter uma altura definida */
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 260px; /* Altura para mobile */
+    }
+}
+
+.carousel,
+.carousel-inner,
+.carousel-item {
+    height: 100%; /* Ocupa a altura do .hero */
+    width: 100%; /* Ocupa a largura do .hero */
+}
+
+.carousel-item img.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ESSENCIAL para preencher sem distorcer */
+    object-position: center;
+    filter: brightness(0.7);
+}
+
+/* ===== OVERLAY DO TEXTO ===== */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    /* CORREÇÃO AQUI: Troquei '100 120px' por '0 120px' */
+    /* '100' sozinho não é uma unidade CSS válida para padding-top/bottom. */
+    /* Isso fazia com que o padding fosse ignorado, ou interpretado de forma errada, */
+    /* e o conteúdo do overlay (e consequentemente a imagem) não fosse renderizado corretamente */
+    /* dentro do fluxo, parecendo 'comprimido'. */
+    padding: 0 120px; /* Ajusta o padding para que o texto não fique colado nas bordas */
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 2;
+    text-align: left;
+}
+
+.hero-overlay h1,
+.hero-overlay p {
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.hero-overlay .btn {
+    background-color: #0d6efd;
+    border: none;
+    margin-top: 0.75rem;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 992px) {
+    .hero-overlay {
+        padding: 0 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-overlay {
+        padding: 0 40px;
+        text-align: center;
+    }
+    .hero { /* Adicionei a mídia query para a altura do hero aqui também para garantir */
+        height: 260px;
+    }
+}
+
+
+/* ===== SETAS ===== */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(13, 110, 253, 0.9);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    background-size: 60%;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+    z-index: 3;
+}
+
+/* ===== AJUSTE FINAL PARA EVITAR SOBREPOSIÇÃO ===== */
+.carousel-control-prev {
+    left: 15px;
+}
+
+.carousel-control-next {
+    right: 15px;
+}}
